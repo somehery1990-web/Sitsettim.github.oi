@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | SETTIM{% endblock %}
+
+{% block content %}
+<section class="service-page">
+    <div class="service-intro">
+        <p class="eyebrow" data-i18n="{{ eyebrow_key }}">{{ eyebrow }}</p>
+        <h1 data-i18n="{{ heading_key }}">{{ heading }}</h1>
+        <p class="service-description" data-i18n="{{ description_key }}">{{ description }}</p>
+        <a class="btn-primary" href="{{ url_for('main.contact') }}">
+            <span data-i18n="service_cta">Parler de votre projet</span> <span aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <div class="service-visual">
+        <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ image_alt }}">
+    </div>
+</section>
+
+<section class="service-details" aria-labelledby="service-details-title">
+    <p class="eyebrow" data-i18n="service_request">Votre demande</p>
+    <h2 id="service-details-title" data-i18n="service_prepare">Préparons votre projet</h2>
+    <p data-i18n="service_hint">Pour nous aider à étudier votre besoin, vous pouvez préciser :</p>
+    <ul class="service-highlights">
+        {% for highlight in highlights %}
+        <li data-i18n="{{ highlight_prefix }}_highlight_{{ loop.index }}">{{ highlight }}</li>
+        {% endfor %}
+    </ul>
+    <a class="text-link" href="{{ url_for('main.contact') }}"><span data-i18n="service_contact">Nous contacter</span> <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

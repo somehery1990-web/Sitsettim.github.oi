@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SETTIM accompagne vos opérations de transport, de levage et d’ingénierie industrielle.">
+    <meta name="theme-color" content="#0d4f7c">
+    <title>{% block title %}SETTIM | Transport et levage{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="{{ url_for('main.index') }}" aria-label="SETTIM, accueil">
+                <img class="brand-logo" src="{{ url_for('static', filename='images/logo-settim.jpeg') }}" alt="SETTIM">
+            </a>
+            <ul class="nav-links" aria-label="Navigation principale">
+                <li><a href="{{ url_for('main.index') }}"
+                       {% if request.endpoint == 'main.index' %}class="active" aria-current="page"{% endif %}
+                       data-i18n="nav_home">Accueil</a></li>
+                <li><a href="{{ url_for('main.location_engins') }}"
+                       {% if request.endpoint == 'main.location_engins' %}class="active" aria-current="page"{% endif %}
+                       data-i18n="nav_rental">Location d'engins</a></li>
+                <li><a href="{{ url_for('main.transport_materiels') }}"
+                       {% if request.endpoint == 'main.transport_materiels' %}class="active" aria-current="page"{% endif %}
+                       data-i18n="nav_transport">Transport de matériels</a></li>
+                <li><a href="{{ url_for('main.ingenierie_industrielle') }}"
+                       {% if request.endpoint == 'main.ingenierie_industrielle' %}class="active" aria-current="page"{% endif %}
+                       data-i18n="nav_engineering">Ingénierie industrielle</a></li>
+                <li><a href="{{ url_for('main.index') }}#realisations" data-i18n="nav_projects">Réalisations</a></li>
+                <li><a href="{{ url_for('main.contact') }}"
+                       {% if request.endpoint == 'main.contact' %}class="active" aria-current="page"{% endif %}
+                       data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="language-switcher" aria-label="Choisir la langue">
+                <button type="button" class="language-option" data-language="fr" aria-label="Passer en français">FR</button>
+                <span aria-hidden="true">|</span>
+                <button type="button" class="language-option" data-language="en" aria-label="Switch to English">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-company">
+                <a class="footer-brand" href="{{ url_for('main.index') }}" aria-label="SETTIM, accueil">
+                    <img src="{{ url_for('static', filename='images/logo-settim.jpeg') }}" alt="SETTIM">
+                </a>
+                <address class="footer-contact">
+                    <p class="footer-company-name" data-i18n="footer_company">Société des études et travaux tertiaires, industriels et maritimes de Côte d’Ivoire</p>
+                    <p><a href="tel:+2250713273633"><span data-i18n="footer_phone">Tél.</span> : 07 13 27 36 33</a></p>
+                    <p><a href="mailto:settim.info@gmail.com"><span data-i18n="footer_email">Email</span> : settim.info@gmail.com</a></p>
+                    <p><a href="https://www.settimci.com"><span data-i18n="footer_site">Site</span> : www.settimci.com</a></p>
+                </address>
+            </div>
+            <p>&copy; 2026 SETTIM. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+            <div class="footer-social" aria-label="Suivez-nous">
+                <span data-i18n="footer_follow">Suivez-nous</span>
+                <div class="footer-social-links">
+                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="SETTIM sur X">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.3 22H3.2l7.2-8.2L2.8 2h6.4l4.5 5.9L18.9 2Zm-1.1 17.9h1.7L7.9 4H6.1l11.7 15.9Z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="SETTIM sur Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7.1 2h9.8A5.1 5.1 0 0 1 22 7.1v9.8a5.1 5.1 0 0 1-5.1 5.1H7.1A5.1 5.1 0 0 1 2 16.9V7.1A5.1 5.1 0 0 1 7.1 2Zm-.2 2A3 3 0 0 0 4 6.9v10.2A3 3 0 0 0 6.9 20h10.2a3 3 0 0 0 2.9-2.9V6.9A3 3 0 0 0 17.1 4H6.9Zm5.1 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 2a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Zm5.1-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="SETTIM sur YouTube">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="SETTIM sur Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M24 12.1A12 12 0 1 0 10.1 24v-8.4H7.1v-3.5h3.1V9.5c0-3.1 1.8-4.8 4.6-4.8 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24A12 12 0 0 0 24 12.1Z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+</body>
+</html>

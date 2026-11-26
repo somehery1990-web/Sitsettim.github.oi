@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}SETTIM | Transport et levage{% endblock %}
+
+{% block content %}
+<section class="hero-section" id="accueil">
+    <div class="hero-content">
+        <p class="eyebrow" data-i18n="index_eyebrow">Transport · Levage</p>
+        <h1 data-i18n="index_title">Vos opérations, <span>en mouvement.</span></h1>
+        <p class="hero-description" data-i18n="index_description">
+            SETTIM vous accompagne avec des solutions professionnelles de transport interurbain,
+            de levage et d’ingénierie industrielle.
+        </p>
+        <a class="btn-primary" href="#realisations"><span data-i18n="index_cta">Découvrir nos moyens</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-visual">
+        <img
+            class="hero-image"
+            src="{{ url_for('static', filename='images/camion-settim.jpeg') }}"
+            alt="Camion SETTIM prêt pour une opération de transport"
+        >
+        <div class="hero-caption">
+            <span class="caption-dot" aria-hidden="true"></span>
+            <span data-i18n="index_caption">Des moyens au service de vos projets</span>
+        </div>
+    </div>
+</section>
+
+<section class="realisations-section" id="realisations" aria-labelledby="realisations-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow" data-i18n="gallery_eyebrow">Sur le terrain</p>
+            <h2 id="realisations-title" data-i18n="gallery_title">Nos moyens en images</h2>
+        </div>
+        <p data-i18n="gallery_description">Transport routier et équipements de levage pour accompagner vos opérations.</p>
+    </div>
+
+    <div class="gallery-grid">
+        <figure class="gallery-card gallery-card-featured">
+            <img src="{{ url_for('static', filename='images/transport-routier.jpeg') }}"
+                 alt="Camion et remorque chargée pour le transport routier"
+                 loading="lazy">
+            <figcaption data-i18n="gallery_road">Transport routier</figcaption>
+        </figure>
+        <figure class="gallery-card">
+            <img src="{{ url_for('static', filename='images/grue-mobile.jpeg') }}"
+                 alt="Grue mobile sur un site d’intervention"
+                 loading="lazy">
+            <figcaption data-i18n="gallery_lifting">Levage mobile</figcaption>
+        </figure>
+        <figure class="gallery-card">
+            <img src="{{ url_for('static', filename='images/grue-chantier.jpeg') }}"
+                 alt="Grue mobile installée sur un chantier industriel"
+                 loading="lazy">
+            <figcaption data-i18n="gallery_equipment">Équipements de chantier</figcaption>
+        </figure>
+        <figure class="gallery-card">
+            <img src="{{ url_for('static', filename='images/camion-intervention.jpeg') }}"
+                 alt="Camion de transport SETTIM sur une zone d’intervention"
+                 loading="lazy">
+            <figcaption data-i18n="gallery_operations">Interventions</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="sponsors-section" aria-labelledby="sponsors-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow" data-i18n="partners_eyebrow">Nos partenaires</p>
+            <h2 id="sponsors-title" data-i18n="partners_title">Ils nous font confiance</h2>
+        </div>
+        <p data-i18n="partners_description">Nous sommes fiers d’accompagner ces entreprises dans leurs projets.</p>
+    </div>
+
+    <ul class="sponsors-grid">
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='montage gold.jpg') }}"
+                 alt="Montage Gold" loading="lazy">
+        </li>
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='neemba_ci_logo.jpg') }}"
+                 alt="Neemba Côte d’Ivoire" loading="lazy">
+        </li>
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='bureau veritas.jpg') }}"
+                 alt="Bureau Veritas" loading="lazy">
+        </li>
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='cie.jpg') }}"
+                 alt="Compagnie Ivoirienne d’Électricité" loading="lazy">
+        </li>
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='cargill.png') }}"
+                 alt="Cargill" loading="lazy">
+        </li>
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='societe africaine de plantation.jpg') }}"
+                 alt="Société Africaine de Plantation" loading="lazy">
+        </li>
+        <li class="sponsor-card">
+            <img src="{{ url_for('main.sponsor_image', filename='logoeiffageenergeiesystemes_appli_2_1.jpg') }}"
+                 alt="Eiffage Énergie Systèmes" loading="lazy">
+        </li>
+    </ul>
+</section>
+{% endblock %}

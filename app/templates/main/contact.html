@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | SETTIM{% endblock %}
+
+{% block content %}
+<section class="contact-page">
+    <div class="contact-copy">
+        <p class="eyebrow" data-i18n="contact_eyebrow">Contact</p>
+        <h1 data-i18n="contact_title">Parlons de votre projet.</h1>
+        <p class="service-description" data-i18n="contact_description">
+            Vous avez un besoin en location d'engins, en transport de matériels ou en
+            ingénierie industrielle ? Présentez votre demande à l'équipe SETTIM.
+        </p>
+        <div class="contact-note">
+            <h2 data-i18n="contact_note_title">Pour faciliter notre échange</h2>
+            <p data-i18n="contact_note">
+                Indiquez la prestation recherchée, le lieu de l'opération, vos délais
+                et toute contrainte utile à l'étude de votre besoin.
+            </p>
+        </div>
+    </div>
+
+    <div class="contact-form-panel">
+        <form class="contact-form" aria-describedby="form-notice">
+            <div class="form-field">
+                <label for="full-name" data-i18n="contact_name">Nom complet</label>
+                <input id="full-name" name="full_name" type="text"
+                       autocomplete="name" placeholder="Votre nom complet" required data-i18n-placeholder="contact_name_placeholder">
+            </div>
+
+            <div class="form-field">
+                <label for="email" data-i18n="contact_email">E-mail</label>
+                <input id="email" name="email" type="email"
+                       autocomplete="email" placeholder="vous@exemple.com" required data-i18n-placeholder="contact_email_placeholder">
+            </div>
+
+            <div class="form-field">
+                <label for="phone" data-i18n="contact_phone">Téléphone</label>
+                <input id="phone" name="phone" type="tel"
+                       autocomplete="tel" placeholder="Votre numéro de téléphone" required data-i18n-placeholder="contact_phone_placeholder">
+            </div>
+
+            <div class="form-field">
+                <label for="project-details" data-i18n="contact_details">Détails du chantier</label>
+                <textarea id="project-details" name="project_details" rows="5"
+                          placeholder="Décrivez votre chantier, le lieu et la période souhaitée..."
+                          data-i18n-placeholder="contact_details_placeholder"
+                          required></textarea>
+            </div>
+
+            <p class="form-notice" id="form-notice" role="status" data-i18n="contact_notice">
+                Le formulaire est prêt, mais son envoi sera activé après ajout de l’adresse
+                e-mail de réception.
+            </p>
+            <button class="btn-primary form-submit" type="submit" disabled data-i18n="contact_submit">
+                Envoi bientôt disponible
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
